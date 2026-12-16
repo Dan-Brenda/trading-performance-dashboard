@@ -1,0 +1,6 @@
+# Raw trade data and anything private
+data/raw/*
+!data/raw/.gitkeep
+*_private.*
+*.pdf
+!images/report.pdf
