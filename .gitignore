@@ -4,3 +4,6 @@ data/raw/*
 *_private.*
 *.pdf
 !images/report.pdf
+
+# Power BI file holds real dollar data (Decision 5); keep it local until a data-free version is made
+powerbi/*.pbix
