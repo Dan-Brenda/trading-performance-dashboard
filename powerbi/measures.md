@@ -21,11 +21,12 @@ All measures live in the `_Measures` table. Each was checked against the SQL res
 | Wins | `CALCULATE ( [Trades], FactTrade[outcome] = "Win" )` | Net P&L of $1.00 or more |
 | Losses | `CALCULATE ( [Trades], FactTrade[outcome] = "Loss" )` | Net P&L of -$1.00 or worse |
 | Scratches | `CALCULATE ( [Trades], FactTrade[outcome] = "Scratch" )` | Absolute net P&L under $1.00 |
-| Win Rate | `DIVIDE ( [Wins], [Wins] + [Losses] )` | Excludes scratches; DIVIDE returns blank instead of an error on zero |
+| Win Rate | `DIVIDE ( [Wins] + 0, [Wins] + [Losses] )` | Excludes scratches; `+ 0` makes a group with losses but no wins show 0% instead of blank |
 | Avg Win | `DIVIDE ( CALCULATE ( [Net P&L], FactTrade[outcome] = "Win" ), [Wins] )` | Average winning trade |
 | Avg Loss | `DIVIDE ( CALCULATE ( [Net P&L], FactTrade[outcome] = "Loss" ), [Losses] )` | Average losing trade (negative) |
 | Payoff Ratio | `DIVIDE ( [Avg Win], ABS ( [Avg Loss] ) )` | Size of the average win vs the average loss |
-| Profit Factor | `DIVIDE ( CALCULATE ( [Net P&L], FactTrade[outcome] = "Win" ), ABS ( CALCULATE ( [Net P&L], FactTrade[outcome] = "Loss" ) ) )` | Total won / total lost; above 1.0 is profitable |
+| Profit Factor | `DIVIDE ( CALCULATE ( [Net R], FactTrade[outcome] = "Win" ), ABS ( CALCULATE ( [Net R], FactTrade[outcome] = "Loss" ) ) )` | Winning R / losing R; above 1.0 is profitable (1.14 for all live trades) |
+| Profit Factor ($) | `DIVIDE ( CALCULATE ( [Net P&L], FactTrade[outcome] = "Win" ), ABS ( CALCULATE ( [Net P&L], FactTrade[outcome] = "Loss" ) ) )` | Dollar version, kept only for the private reconciliation page |
 | Expectancy | `DIVIDE ( [Net P&L], [Trades] )` | Average result per trade after fees |
 | Expectancy R | `DIVIDE ( [Net R], [Trades] )` | Average R per trade |
 

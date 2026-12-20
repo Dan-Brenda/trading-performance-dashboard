@@ -41,7 +41,7 @@ of the same edge. Many of the same trades appear in all three.
 - The biggest winners and the biggest losers come from the same place: after-hours shorts.
 
 ## 6. Costs: fees decided whether most trades made money
-- Fees took 31% of gross profit overall (9% of winning trades' gross).
+- Fees took 31% of gross profit overall (9% of winning trades' gross). Both are dollar-weighted, so larger accounts weigh more.
 - Outside the top trade type, trades were profitable before fees, but fees came to 188% of that gross profit
   and turned it into a loss. For the top type, fees were 10% of gross.
 - Stocks priced $20 and over lost money even before fees; stocks under $5 produced more than the total net result.
