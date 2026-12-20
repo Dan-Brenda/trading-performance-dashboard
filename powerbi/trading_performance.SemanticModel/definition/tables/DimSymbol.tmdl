@@ -1,0 +1,33 @@
+table DimSymbol
+	lineageTag: caf37d82-7bf6-4eb6-9c4c-507607e8fd98
+
+	column symbol_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 7655a5c5-efdb-4014-98fb-78a05c2e549e
+		summarizeBy: none
+		sourceColumn: symbol_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column symbol
+		dataType: string
+		lineageTag: a79c0c6e-ed11-4f17-94e0-9346223a5f9d
+		summarizeBy: none
+		sourceColumn: symbol
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSymbol = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "trading_dashboard"),
+				    mart_dim_symbol = Source{[Schema="mart",Item="dim_symbol"]}[Data]
+				in
+				    mart_dim_symbol
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

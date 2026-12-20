@@ -1,0 +1,89 @@
+table DimTradeType
+	lineageTag: 11df2a04-d242-44ea-a264-d733e2330fae
+
+	column trade_type_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 72dbafc4-4050-480c-80a5-28f64d2f1ec0
+		summarizeBy: none
+		sourceColumn: trade_type_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column session
+		dataType: string
+		lineageTag: ddfc0863-b70c-4a65-84e5-7ce7604be9ec
+		summarizeBy: none
+		sourceColumn: session
+
+		annotation SummarizationSetBy = Automatic
+
+	column session_label
+		dataType: string
+		lineageTag: 5069db87-ccd1-489a-9060-b95a1de83bc3
+		summarizeBy: none
+		sourceColumn: session_label
+		sortByColumn: session_sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column session_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: c2e8bbae-2f9e-425d-8d8f-9485f92688e4
+		summarizeBy: none
+		sourceColumn: session_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column side
+		dataType: string
+		lineageTag: be96a9f4-9c4f-4418-aea3-323c6183e952
+		summarizeBy: none
+		sourceColumn: side
+
+		annotation SummarizationSetBy = Automatic
+
+	column held_overnight
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: cc179afb-4ea0-4c9b-8d45-667f59baf6f5
+		summarizeBy: none
+		sourceColumn: held_overnight
+
+		annotation SummarizationSetBy = Automatic
+
+	column hold_label
+		dataType: string
+		lineageTag: bb222454-a1fc-4c9a-b5db-4a17be9bfd98
+		summarizeBy: none
+		sourceColumn: hold_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column trade_type_label
+		dataType: string
+		lineageTag: 062ae50e-b159-4adf-94a8-0e9b895ed824
+		summarizeBy: none
+		sourceColumn: trade_type_label
+		sortByColumn: trade_type_key
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimTradeType = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "trading_dashboard"),
+				    mart_dim_trade_type = Source{[Schema="mart",Item="dim_trade_type"]}[Data]
+				in
+				    mart_dim_trade_type
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

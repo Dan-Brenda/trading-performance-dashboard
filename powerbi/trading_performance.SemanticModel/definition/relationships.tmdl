@@ -1,0 +1,32 @@
+relationship AutoDetected_df8f2a5d-6b2d-4e82-bed2-9136c633d277
+	fromColumn: FactDaily.account_key
+	toColumn: DimAccount.account_key
+
+relationship AutoDetected_8cc5493c-bc93-43fa-a796-2301a362f307
+	fromColumn: FactTrade.account_key
+	toColumn: DimAccount.account_key
+
+relationship AutoDetected_5757acdd-aaed-4c2d-b7b3-2bfba7b21e6b
+	fromColumn: FactTrade.symbol_key
+	toColumn: DimSymbol.symbol_key
+
+relationship AutoDetected_b5384a3f-edc2-4469-b15c-128f18de5702
+	fromColumn: FactTrade.time_bucket_key
+	toColumn: DimTimeBucket.time_bucket_key
+
+relationship AutoDetected_22737184-f4bf-436d-8514-8f298b127e67
+	fromColumn: FactTrade.trade_type_key
+	toColumn: DimTradeType.trade_type_key
+
+relationship b2d59deb-fced-737a-b719-02aa303af8bb
+	fromColumn: FactTrade.entry_date
+	toColumn: DimDate.calendar_date
+
+relationship c93437bb-bc3f-389d-805f-3f8a0cd5a6ee
+	fromColumn: FactDaily.trade_date
+	toColumn: DimDate.calendar_date
+
+relationship 51a5ddc4-d10b-4149-ad83-ce57303db7bc
+	fromColumn: DailyCurve.trade_date
+	toColumn: DimDate.calendar_date
+

@@ -1,0 +1,145 @@
+table DimDate
+	lineageTag: 07662fe7-845f-486c-8072-cb646720b4cf
+	dataCategory: Time
+
+	column calendar_date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 41eea86c-79ba-4ae4-b249-e24d533cc990
+		summarizeBy: none
+		sourceColumn: calendar_date
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 7cf0cd59-1d7f-4fc5-9984-1c5f9cc91620
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: string
+		lineageTag: 9a50f8a5-a6b8-40f4-8aa9-16654e50a5a4
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		lineageTag: cfe462fe-4c4b-446a-81c1-824bca9818ad
+		summarizeBy: sum
+		sourceColumn: month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 9ee23cc4-3eb5-4691-8e65-23040c0c96e9
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_num
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_short
+		dataType: string
+		lineageTag: 65d073d9-ea41-4bb6-add0-5c2798bdaf28
+		summarizeBy: none
+		sourceColumn: month_short
+		sortByColumn: month_num
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: string
+		lineageTag: e293d525-5ef2-4e98-ada8-497ce0d3c090
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column weekday_num
+		dataType: int64
+		formatString: 0
+		lineageTag: bbee0e24-caf2-4ac2-b426-939fa42f4857
+		summarizeBy: sum
+		sourceColumn: weekday_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column weekday_name
+		dataType: string
+		lineageTag: 12eb9bd0-f06a-462e-8df6-89eb850a69e1
+		summarizeBy: none
+		sourceColumn: weekday_name
+		sortByColumn: weekday_num
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ee79f3f-cf60-4dd2-9dc5-0b285591e2a1
+		summarizeBy: sum
+		sourceColumn: iso_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekday
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1b1a6f53-f09a-4454-a290-4fe51879a305
+		summarizeBy: none
+		sourceColumn: is_weekday
+
+		annotation SummarizationSetBy = Automatic
+
+	column era
+		dataType: int64
+		formatString: 0
+		lineageTag: a1ab1a4d-433b-4a1c-ae4f-6fa79d21dbd3
+		summarizeBy: sum
+		sourceColumn: era
+
+		annotation SummarizationSetBy = Automatic
+
+	column era_label
+		dataType: string
+		lineageTag: 9458895f-ee17-4a3c-8818-c346d64e1178
+		summarizeBy: none
+		sourceColumn: era_label
+		sortByColumn: era
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "trading_dashboard"),
+				    mart_dim_date = Source{[Schema="mart",Item="dim_date"]}[Data]
+				in
+				    mart_dim_date
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

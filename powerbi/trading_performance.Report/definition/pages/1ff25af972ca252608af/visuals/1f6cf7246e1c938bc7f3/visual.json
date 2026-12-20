@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "1f6cf7246e1c938bc7f3",
+  "position": {
+    "x": 1592,
+    "y": 90,
+    "z": 11,
+    "height": 130,
+    "width": 313,
+    "tabOrder": 11
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net R Without Top Type"
+                }
+              },
+              "queryRef": "_Measures.Net R Without Top Type",
+              "nativeQueryRef": "Net R Without Top Type",
+              "displayName": "Net R without it"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Card: net R of all other trade types combined'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

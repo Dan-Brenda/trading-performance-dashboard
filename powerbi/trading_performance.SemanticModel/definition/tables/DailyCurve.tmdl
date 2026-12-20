@@ -1,0 +1,58 @@
+table DailyCurve
+	lineageTag: c3472de0-1ddf-43ee-b63c-aeb4c4d5204b
+
+	column trade_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b0af98eb-aa58-4262-9f00-6a3b3a6bd26d
+		summarizeBy: none
+		sourceColumn: trade_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column trades
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2e1bbcb5-9893-4ef5-a379-b4279091bd2d
+		summarizeBy: sum
+		sourceColumn: trades
+
+	column net_r
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f997ee3f-a040-4007-a250-7740f4ef237b
+		summarizeBy: sum
+		sourceColumn: net_r
+
+	column cumulative_r
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ec358889-ae0a-462b-bc32-caea59205074
+		summarizeBy: sum
+		sourceColumn: cumulative_r
+
+	column running_peak_r
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e020d101-c598-464a-83a5-a46aa2b7c340
+		summarizeBy: sum
+		sourceColumn: running_peak_r
+
+	column drawdown_r
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 252cf7a7-56cf-4892-890a-b542c234862c
+		summarizeBy: sum
+		sourceColumn: drawdown_r
+
+	partition DailyCurve = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "trading_dashboard"),
+				    mart_daily_curve = Source{[Schema="mart",Item="daily_curve"]}[Data]
+				in
+				    mart_daily_curve
+
+	annotation PBI_ResultType = Table
+

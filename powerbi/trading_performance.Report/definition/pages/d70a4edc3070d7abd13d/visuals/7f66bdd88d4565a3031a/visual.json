@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "7f66bdd88d4565a3031a",
+  "position": {
+    "x": 1110,
+    "y": 90,
+    "z": 10,
+    "height": 130,
+    "width": 260,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Profit Factor"
+                }
+              },
+              "queryRef": "_Measures.Profit Factor",
+              "nativeQueryRef": "Profit Factor"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Card: profit factor'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

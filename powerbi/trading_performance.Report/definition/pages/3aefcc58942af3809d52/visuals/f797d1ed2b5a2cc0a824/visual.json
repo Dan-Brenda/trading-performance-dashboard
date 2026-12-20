@@ -1,0 +1,69 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "f797d1ed2b5a2cc0a824",
+  "position": {
+    "x": 1680,
+    "y": 90,
+    "z": 13,
+    "height": 120,
+    "width": 220,
+    "tabOrder": 13
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Fees Share of Gross"
+                }
+              },
+              "queryRef": "_Measures.Fees Share of Gross",
+              "nativeQueryRef": "Fees Share of Gross",
+              "displayName": "Fees as % of gross profit"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "22D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Card: fees as a share of gross profit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

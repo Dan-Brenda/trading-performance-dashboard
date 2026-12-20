@@ -1,0 +1,325 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "0ad878c2d2c5d79ea4ef",
+  "position": {
+    "x": 300,
+    "y": 650,
+    "z": 16,
+    "height": 420,
+    "width": 1000,
+    "tabOrder": 16
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Worst 10 Rank"
+                }
+              },
+              "queryRef": "_Measures.Worst 10 Rank",
+              "nativeQueryRef": "Worst 10 Rank",
+              "displayName": "#"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrade"
+                    }
+                  },
+                  "Property": "entry_date"
+                }
+              },
+              "queryRef": "FactTrade.entry_date",
+              "nativeQueryRef": "entry_date",
+              "displayName": "Entry date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimAccount"
+                    }
+                  },
+                  "Property": "account_alias"
+                }
+              },
+              "queryRef": "DimAccount.account_alias",
+              "nativeQueryRef": "account_alias",
+              "displayName": "Account"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimTradeType"
+                    }
+                  },
+                  "Property": "trade_type_label"
+                }
+              },
+              "queryRef": "DimTradeType.trade_type_label",
+              "nativeQueryRef": "trade_type_label",
+              "displayName": "Trade type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimTimeBucket"
+                    }
+                  },
+                  "Property": "bucket_label"
+                }
+              },
+              "queryRef": "DimTimeBucket.bucket_label",
+              "nativeQueryRef": "bucket_label",
+              "displayName": "Entry time (ET)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Worst 10 Hold (h)"
+                }
+              },
+              "queryRef": "_Measures.Worst 10 Hold (h)",
+              "nativeQueryRef": "Worst 10 Hold (h)",
+              "displayName": "Hold (hours)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Worst 10 R"
+                }
+              },
+              "queryRef": "_Measures.Worst 10 R",
+              "nativeQueryRef": "Worst 10 R",
+              "displayName": "Net R"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTrade"
+                    }
+                  },
+                  "Property": "trade_key"
+                }
+              },
+              "queryRef": "FactTrade.trade_key",
+              "nativeQueryRef": "trade_key",
+              "displayName": "Trade #"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Worst 10 R"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'The 10 worst trades were all shorts, and 7 were after-hours'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table of the 10 worst trades by R, with entry date, account alias, trade type, entry time slot and hold hours'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a13999f4aa551985ae68",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Worst 10 Rank"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "dfe2878d0cbe8b01e39c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrade"
+              }
+            },
+            "Property": "entry_date"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "d3531c7447acd37c9663",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimAccount"
+              }
+            },
+            "Property": "account_alias"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "1625cda42105841ee20a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimTradeType"
+              }
+            },
+            "Property": "trade_type_label"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "84d386c813a0d3093d50",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimTimeBucket"
+              }
+            },
+            "Property": "bucket_label"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e510ab7361e84bbaeec5",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Worst 10 Hold (h)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e83d925e3ac65adc2278",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Worst 10 R"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3719ad778a06027764c3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTrade"
+              }
+            },
+            "Property": "trade_key"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

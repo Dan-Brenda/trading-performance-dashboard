@@ -2,9 +2,10 @@
 -- Mart: FactTrade. One row per closed trade (2,558: 2,416 live + 142 demo; the 6 zero-exit records are left out,
 -- Decision 8). Holds keys to every dimension plus the numbers. No real account or trade IDs.
 -- Every join is a LEFT JOIN so no trade can drop out; the check file confirms no key is blank.
+-- CREATE OR REPLACE keeps mart.fact_daily (built on this view) in place. If a column is ever renamed or
+-- retyped, use DROP VIEW mart.fact_trade CASCADE instead and re-run 07_fact_daily.sql afterwards.
 
-DROP VIEW IF EXISTS mart.fact_trade CASCADE;
-CREATE VIEW mart.fact_trade AS
+CREATE OR REPLACE VIEW mart.fact_trade AS
 SELECT
     ROW_NUMBER() OVER (ORDER BY t.entry_ts_utc, t.source_trade_id)::int  AS trade_key,  -- public surrogate key
 
@@ -39,7 +40,30 @@ SELECT
     t.r_proxy,
     t.outcome,
     t.is_valid,
-    t.invalid_reason
+    t.invalid_reason,
+
+    -- Hold-time bucket (same definitions as sql/04_analysis/07_holding.sql); appended last so
+    -- CREATE OR REPLACE VIEW can add them without dropping fact_daily
+    CASE
+        WHEN t.hold_minutes IS NULL  THEN 'Unknown (broken time)'
+        WHEN t.hold_minutes < 1      THEN 'Under 1 min'
+        WHEN t.hold_minutes < 5      THEN '1 to 5 min'
+        WHEN t.hold_minutes < 30     THEN '5 to 30 min'
+        WHEN t.hold_minutes < 120    THEN '30 min to 2 hours'
+        WHEN t.hold_minutes < 1440   THEN '2 to 24 hours'
+        WHEN t.hold_minutes < 4320   THEN '1 to 3 days'
+        ELSE '3 days or more'
+    END                                    AS hold_bucket,
+    CASE
+        WHEN t.hold_minutes IS NULL  THEN 9
+        WHEN t.hold_minutes < 1      THEN 1
+        WHEN t.hold_minutes < 5      THEN 2
+        WHEN t.hold_minutes < 30     THEN 3
+        WHEN t.hold_minutes < 120    THEN 4
+        WHEN t.hold_minutes < 1440   THEN 5
+        WHEN t.hold_minutes < 4320   THEN 6
+        ELSE 7
+    END                                    AS hold_sort              -- sort key for hold_bucket
 FROM staging.trades_clean AS t
 LEFT JOIN mart.dim_trade_type AS tt
        ON tt.session = t.session

@@ -1,0 +1,280 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "1710621800a5512ac090",
+  "position": {
+    "x": 350.42944785276075,
+    "y": 0,
+    "z": 2,
+    "height": 251.28834355828221,
+    "width": 1099.3865030674847,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimAccount"
+                    }
+                  },
+                  "Property": "account_status"
+                }
+              },
+              "queryRef": "DimAccount.account_status",
+              "nativeQueryRef": "account_status"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Green Day %"
+                }
+              },
+              "queryRef": "_Measures.Green Day %",
+              "nativeQueryRef": "Green Day %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Best Day R"
+                }
+              },
+              "queryRef": "_Measures.Best Day R",
+              "nativeQueryRef": "Best Day R"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Worst Day R"
+                }
+              },
+              "queryRef": "_Measures.Worst Day R",
+              "nativeQueryRef": "Worst Day R"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Max Drawdown R"
+                }
+              },
+              "queryRef": "_Measures.Max Drawdown R",
+              "nativeQueryRef": "Max Drawdown R"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Top Type Name"
+                }
+              },
+              "queryRef": "_Measures.Top Type Name",
+              "nativeQueryRef": "Top Type Name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Top Type Net R"
+                }
+              },
+              "queryRef": "_Measures.Top Type Net R",
+              "nativeQueryRef": "Top Type Net R"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Top Type Share"
+                }
+              },
+              "queryRef": "_Measures.Top Type Share",
+              "nativeQueryRef": "Top Type Share"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net R Without Top Type"
+                }
+              },
+              "queryRef": "_Measures.Net R Without Top Type",
+              "nativeQueryRef": "Net R Without Top Type"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "ab5493644c004cd9e375",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimAccount"
+              }
+            },
+            "Property": "account_status"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "02288fb27b26a010427e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Green Day %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d8b5ccbca52ed8cba701",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Best Day R"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e72eca55e0c5989896bc",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Worst Day R"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "12dae5e50c60d700e132",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Max Drawdown R"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "05d6a4925d7c24ea3343",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Top Type Name"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4464a98e347577a0764c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Top Type Net R"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "710cd5f017ac73a58e24",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Top Type Share"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "37d41e2e4d610a241b04",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Net R Without Top Type"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

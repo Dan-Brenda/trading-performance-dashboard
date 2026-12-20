@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "ea56e5332ff3056e592f",
+  "position": {
+    "x": 1380,
+    "y": 90,
+    "z": 11,
+    "height": 130,
+    "width": 260,
+    "tabOrder": 11
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Expectancy R"
+                }
+              },
+              "queryRef": "_Measures.Expectancy R",
+              "nativeQueryRef": "Expectancy R",
+              "displayName": "Expectancy R (avg per trade)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Card: expectancy, average R per trade'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

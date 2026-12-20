@@ -1,0 +1,194 @@
+table FactDaily
+	lineageTag: 2df51519-0732-4bca-8515-481ebc2beec7
+
+	column account_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 737f5d4d-6afe-40b7-81c3-a05e19e1f746
+		summarizeBy: none
+		sourceColumn: account_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column trade_date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 9eb6c6d0-4a97-4c71-a4bc-cfa3b5ce38b5
+		summarizeBy: none
+		sourceColumn: trade_date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column trades
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e0db11f-70a4-4872-853d-b4f2650d0b1d
+		summarizeBy: sum
+		sourceColumn: trades
+
+		annotation SummarizationSetBy = Automatic
+
+	column wins
+		dataType: int64
+		formatString: 0
+		lineageTag: 6013bd60-0c18-4b40-a251-cd97498cb6fc
+		summarizeBy: sum
+		sourceColumn: wins
+
+		annotation SummarizationSetBy = Automatic
+
+	column losses
+		dataType: int64
+		formatString: 0
+		lineageTag: c1fc5e87-71a0-4f86-8ac0-ac0dcf393c64
+		summarizeBy: sum
+		sourceColumn: losses
+
+		annotation SummarizationSetBy = Automatic
+
+	column scratches
+		dataType: int64
+		formatString: 0
+		lineageTag: bc0de17d-ff00-4ad0-840c-6411f720bae7
+		summarizeBy: sum
+		sourceColumn: scratches
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_pnl
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: bb0927f4-a8a8-4d60-8043-3f610775471f
+		summarizeBy: sum
+		sourceColumn: gross_pnl
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column fees
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: e31a3bd6-276b-4424-a763-e1c86a7d3a82
+		summarizeBy: sum
+		sourceColumn: fees
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column net_pnl
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 6e6e2d99-0fa2-43ac-855e-6b13380e3010
+		summarizeBy: sum
+		sourceColumn: net_pnl
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column net_r
+		dataType: double
+		lineageTag: 4f28912c-53d2-42f9-9652-1fdd5886bdba
+		summarizeBy: sum
+		sourceColumn: net_r
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cumulative_net_pnl
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 9c9115ce-a21c-4092-9893-ec1bdffc27d1
+		summarizeBy: sum
+		sourceColumn: cumulative_net_pnl
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column cumulative_r
+		dataType: double
+		lineageTag: 35e3e403-dc26-404a-bb64-fcc549cdc6d7
+		summarizeBy: sum
+		sourceColumn: cumulative_r
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column running_peak
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 254ab640-2604-41e2-950e-45e937fdb026
+		summarizeBy: sum
+		sourceColumn: running_peak
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column drawdown
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: a66181aa-5f68-40ee-a294-61ee0c44d1b6
+		summarizeBy: sum
+		sourceColumn: drawdown
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column running_peak_r
+		dataType: double
+		lineageTag: 3ac8d8a9-f2d6-41d6-b2aa-ba5116f1ced9
+		summarizeBy: sum
+		sourceColumn: running_peak_r
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column drawdown_r
+		dataType: double
+		lineageTag: 0832bbac-e1ab-4e3c-a5ed-3bb3ca57c88b
+		summarizeBy: sum
+		sourceColumn: drawdown_r
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_green_day
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3d1f07f2-7cf2-41a0-93e1-95f3a985c52f
+		summarizeBy: none
+		sourceColumn: is_green_day
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactDaily = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "trading_dashboard"),
+				    mart_fact_daily = Source{[Schema="mart",Item="fact_daily"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(mart_fact_daily,{{"gross_pnl", Currency.Type}, {"fees", Currency.Type}, {"net_pnl", Currency.Type}, {"cumulative_net_pnl", Currency.Type}, {"running_peak", Currency.Type}, {"drawdown", Currency.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,66 @@
+table DimTimeBucket
+	lineageTag: 89179b87-55a8-4317-bcd8-d1a70c244f6a
+
+	column time_bucket_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a589598-f129-4da9-bb0f-f4e9171b1607
+		summarizeBy: none
+		sourceColumn: time_bucket_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column bucket_label
+		dataType: string
+		lineageTag: 9481501a-7954-40d3-80b6-be56ad4d3741
+		summarizeBy: none
+		sourceColumn: bucket_label
+		sortByColumn: time_bucket_key
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_time
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: a354de26-b987-4430-bcb3-ad7850e85f97
+		summarizeBy: none
+		sourceColumn: start_time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column end_time
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: c6fae68e-6ea3-4501-8895-f04a68c5cb21
+		summarizeBy: none
+		sourceColumn: end_time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column session
+		dataType: string
+		lineageTag: f89dc917-69f4-4285-bd0a-8a3a68af04cd
+		summarizeBy: none
+		sourceColumn: session
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimTimeBucket = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "trading_dashboard"),
+				    mart_dim_time_bucket = Source{[Schema="mart",Item="dim_time_bucket"]}[Data]
+				in
+				    mart_dim_time_bucket
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

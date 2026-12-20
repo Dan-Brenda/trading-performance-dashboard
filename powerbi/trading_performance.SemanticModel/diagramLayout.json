@@ -1,0 +1,138 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 687.05320809006764,
+            "y": 301.0781451727529
+          },
+          "nodeIndex": "DimAccount",
+          "nodeLineageTag": "5d0b376c-2478-4b39-91b4-7818ac365ff7",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 995.366618703803,
+            "y": 263.59924298492751
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "07662fe7-845f-486c-8072-cb646720b4cf",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 285.54160155698446,
+            "y": -28.019969502306026
+          },
+          "nodeIndex": "DimSymbol",
+          "nodeLineageTag": "caf37d82-7bf6-4eb6-9c4c-507607e8fd98",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 152.32727865845374
+          },
+          "nodeIndex": "DimTimeBucket",
+          "nodeLineageTag": "89179b87-55a8-4317-bcd8-d1a70c244f6a",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 254.41389514506147,
+            "y": 505.198485969855
+          },
+          "nodeIndex": "DimTradeType",
+          "nodeLineageTag": "11df2a04-d242-44ea-a264-d733e2330fae",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 759.36661870380294,
+            "y": 0
+          },
+          "nodeIndex": "FactDaily",
+          "nodeLineageTag": "2df51519-0732-4bca-8515-481ebc2beec7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 401.15250119270456,
+            "y": 151.6224602057672
+          },
+          "nodeIndex": "FactTrade",
+          "nodeLineageTag": "073f4aed-9b2e-4b7b-b5ac-7a7f6f227a7b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1229.3666187038029,
+            "y": 350.60922773608053
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "81c57197-cf64-4e5c-82f6-0c315240b3c3",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1463.3666187038029,
+            "y": 290.60922773608053
+          },
+          "nodeIndex": "DailyCurve",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

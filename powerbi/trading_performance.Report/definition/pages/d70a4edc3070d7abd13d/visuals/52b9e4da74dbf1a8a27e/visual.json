@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "52b9e4da74dbf1a8a27e",
+  "position": {
+    "x": 1650,
+    "y": 90,
+    "z": 12,
+    "height": 130,
+    "width": 260,
+    "tabOrder": 12
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Max Drawdown R"
+                }
+              },
+              "queryRef": "_Measures.Max Drawdown R",
+              "nativeQueryRef": "Max Drawdown R"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Card: maximum drawdown in R'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

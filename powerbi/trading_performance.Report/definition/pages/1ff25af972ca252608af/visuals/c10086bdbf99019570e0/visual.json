@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "c10086bdbf99019570e0",
+  "position": {
+    "x": 1269,
+    "y": 90,
+    "z": 10,
+    "height": 130,
+    "width": 313,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Top Type Win Rate"
+                }
+              },
+              "queryRef": "_Measures.Top Type Win Rate",
+              "nativeQueryRef": "Top Type Win Rate",
+              "displayName": "Its win rate (excl. scratches)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Card: win rate of the top trade type'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

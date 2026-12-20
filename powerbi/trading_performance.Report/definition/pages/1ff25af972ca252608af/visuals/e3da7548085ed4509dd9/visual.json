@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "e3da7548085ed4509dd9",
+  "position": {
+    "x": 623,
+    "y": 90,
+    "z": 8,
+    "height": 130,
+    "width": 313,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Top Type Share"
+                }
+              },
+              "queryRef": "_Measures.Top Type Share",
+              "nativeQueryRef": "Top Type Share",
+              "displayName": "Its share of net R"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Card: top trade type''s share of net R'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

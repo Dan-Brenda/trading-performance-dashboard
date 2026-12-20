@@ -1,0 +1,317 @@
+table _Measures
+	lineageTag: 81c57197-cf64-4e5c-82f6-0c315240b3c3
+
+	measure Trades = COUNTROWS ( FactTrade )
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: 9d85fc0e-e794-40c9-a31d-8567cf5cd318
+
+	measure 'Gross P&L' = SUM ( FactTrade[gross_pnl] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 1 Base
+		lineageTag: 6bcf47eb-e6cc-4316-b8cf-e060a3d7ba55
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Fees = SUM ( FactTrade[fees] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 1 Base
+		lineageTag: cde35f0d-0f81-410e-a62e-400397008a76
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Net P&L' = SUM ( FactTrade[net_pnl] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 1 Base
+		lineageTag: b5f2d1a3-b81b-4b05-a65c-51ac665e7f03
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Validated Net P&L' = CALCULATE ( [Net P&L], FactTrade[is_valid] = TRUE () )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 1 Base
+		lineageTag: 4e59b118-1609-493a-a7ea-eb4bacae2393
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Net R' = SUM ( FactTrade[r_proxy] )
+		formatString: #,0.00
+		displayFolder: 1 Base
+		lineageTag: 1abced12-848e-4a46-b71d-45050bd66a4c
+
+	measure Wins = CALCULATE ( [Trades], FactTrade[outcome] = "Win" )
+		formatString: #,0
+		displayFolder: 2 Outcomes
+		lineageTag: 79cec652-6307-4081-8cdf-c0bc66edeee3
+
+	measure Losses = CALCULATE ( [Trades], FactTrade[outcome] = "Loss" )
+		formatString: #,0
+		displayFolder: 2 Outcomes
+		lineageTag: e026fa26-ce14-4c62-b0ea-cc0abc5f12b7
+
+	measure Scratches = CALCULATE ( [Trades], FactTrade[outcome] = "Scratch" )
+		formatString: #,0
+		displayFolder: 2 Outcomes
+		lineageTag: 6db96696-c2a4-4083-af3e-8ac5d1fd3caf
+
+	measure 'Win Rate' = DIVIDE ( [Wins], [Wins] + [Losses] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Outcomes
+		lineageTag: c65b80bd-6ca9-4866-a484-a7852c2a4b8b
+
+	measure 'Avg Win' = DIVIDE ( CALCULATE ( [Net P&L], FactTrade[outcome] = "Win" ), [Wins] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 2 Outcomes
+		lineageTag: 3ad12919-d2be-4d55-8b7f-92651a180d1c
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Avg Loss' = DIVIDE ( CALCULATE ( [Net P&L], FactTrade[outcome] = "Loss" ), [Losses] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 2 Outcomes
+		lineageTag: d0a43b12-8f92-4afe-8738-ea8a4f7baff7
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Payoff Ratio' = DIVIDE ( [Avg Win], ABS ( [Avg Loss] ) )
+		formatString: #,0.00
+		displayFolder: 2 Outcomes
+		lineageTag: be7025d2-4d5d-4df3-be25-e82ffe23ab7f
+
+	measure 'Profit Factor' = DIVIDE ( CALCULATE ( [Net P&L], FactTrade[outcome] = "Win" ), ABS ( CALCULATE ( [Net P&L], FactTrade[outcome] = "Loss" ) ) )
+		formatString: #,0.00
+		displayFolder: 2 Outcomes
+		lineageTag: f062154f-72df-49e6-8de9-d3270142b8ca
+
+	measure Expectancy = DIVIDE ( [Net P&L], [Trades] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 2 Outcomes
+		lineageTag: c65ade69-436f-4827-a2d8-4c023fbe90e8
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Expectancy R' = DIVIDE ( [Net R], [Trades] )
+		formatString: #,0.000
+		displayFolder: 2 Outcomes
+		lineageTag: 210187d9-312f-41c3-a0b5-c0d6ad4e4995
+
+	measure 'Fees % of Gross' = DIVIDE ( [Fees], [Gross P&L] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Costs and Hold
+		lineageTag: 2dce73b1-c2a0-49df-b1ce-e03ca7c4b50d
+
+	measure 'Fees % of Winning Gross' = DIVIDE ( [Fees], CALCULATE ( [Gross P&L], FactTrade[outcome] = "Win" ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Costs and Hold
+		lineageTag: 8baf89fe-f636-43af-bbf3-8e0706840962
+
+	measure 'Avg Hold (min)' = AVERAGE ( FactTrade[hold_minutes] )
+		formatString: #,0.00
+		displayFolder: 3 Costs and Hold
+		lineageTag: 95293027-ced1-4b0b-8520-74ec8ff46287
+
+	measure 'Median Hold (min)' = MEDIAN ( FactTrade[hold_minutes] )
+		formatString: #,0.00
+		displayFolder: 3 Costs and Hold
+		lineageTag: 711c44d1-849b-4a2b-ae96-ee9e3c5dafbf
+
+	measure 'Cumulative Net R' =
+			
+			VAR MaxDate = MAX ( DimDate[calendar_date] )
+			VAR LastTrade = CALCULATE ( MAX ( FactTrade[entry_date] ), ALL ( DimDate ) )   -- last trade date for the accounts in view
+			RETURN
+			    IF ( MaxDate <= LastTrade,
+			         CALCULATE ( [Net R], FILTER ( ALL ( DimDate ), DimDate[calendar_date] <= MaxDate ) ) )
+		formatString: #,0.00
+		displayFolder: 4 Time and Risk
+		lineageTag: ec4e8276-143e-4e35-8ec4-5bb58e032287
+
+	measure 'Cumulative Net P&L' =
+			
+			VAR MaxDate = MAX ( DimDate[calendar_date] )
+			VAR LastTrade = CALCULATE ( MAX ( FactTrade[entry_date] ), ALL ( DimDate ) )   -- last trade date for the accounts in view
+			RETURN
+			    IF ( MaxDate <= LastTrade,
+			         CALCULATE ( [Net P&L], FILTER ( ALL ( DimDate ), DimDate[calendar_date] <= MaxDate ) ) )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 4 Time and Risk
+		lineageTag: 7886ef21-5bcf-4c29-99e8-0d8262616706
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Net R Prior Month' = CALCULATE ( [Net R], DATEADD ( DimDate[calendar_date], -1, MONTH ) )
+		formatString: #,0.00
+		displayFolder: 4 Time and Risk
+		lineageTag: 5875015b-5f24-4f39-adca-f949e23b57cf
+
+	measure 'Net R MoM Change' =
+			
+			IF ( NOT ISBLANK ( [Net R] ) && NOT ISBLANK ( [Net R Prior Month] ), [Net R] - [Net R Prior Month] )
+		formatString: #,0.00
+		displayFolder: 4 Time and Risk
+		lineageTag: 7056f94f-2d38-4ba7-836d-2091994139d0
+
+	measure 'Green Day %' = DIVIDE ( CALCULATE ( COUNTROWS ( FactDaily ), FactDaily[is_green_day] = TRUE () ), COUNTROWS ( FactDaily ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4 Time and Risk
+		lineageTag: 3931cd4a-9f0e-4c4d-b8e9-2f84de0614a9
+
+	measure 'Best Day R' = MAXX ( VALUES ( DimDate[calendar_date] ), [Net R] )
+		formatString: #,0.00
+		displayFolder: 4 Time and Risk
+		lineageTag: 691a38c0-4ae2-4130-890d-b567b1c88f31
+
+	measure 'Worst Day R' = MINX ( VALUES ( DimDate[calendar_date] ), [Net R] )
+		formatString: #,0.00
+		displayFolder: 4 Time and Risk
+		lineageTag: 150499de-341e-47bb-a668-72f549ed8903
+
+	measure 'Max Drawdown R' =
+			
+			VAR Dates =
+			    FILTER ( ADDCOLUMNS ( VALUES ( DimDate[calendar_date] ), "@net", [Net R] ), NOT ISBLANK ( [@net] ) )
+			VAR WithCum =
+			    ADDCOLUMNS ( Dates, "@cum",
+			        VAR d = DimDate[calendar_date]
+			        RETURN SUMX ( FILTER ( Dates, DimDate[calendar_date] <= d ), [@net] ) )
+			VAR WithDD =
+			    ADDCOLUMNS ( WithCum, "@dd",
+			        VAR d = DimDate[calendar_date]
+			        VAR Peak = MAX ( 0, MAXX ( FILTER ( WithCum, DimDate[calendar_date] <= d ), [@cum] ) )
+			        RETURN [@cum] - Peak )
+			RETURN
+			    MINX ( WithDD, [@dd] )
+		formatString: #,0.00
+		displayFolder: 4 Time and Risk
+		lineageTag: 7362b93e-ecd4-456e-8728-166f513116a9
+
+	measure 'Top Type Net R' = MAXX ( VALUES ( DimTradeType[trade_type_label] ), [Net R] )
+		formatString: #,0.00
+		displayFolder: 5 Concentration
+		lineageTag: c1aa1c94-c7d9-49b2-b938-e8a37371ce4e
+
+	measure 'Top Type Name' =
+			
+			MAXX ( TOPN ( 1, VALUES ( DimTradeType[trade_type_label] ), [Net R], DESC ), DimTradeType[trade_type_label] )
+		displayFolder: 5 Concentration
+		lineageTag: 700dfc53-ea11-448a-9c1e-d2b47e2b8e7f
+
+	measure 'Top Type Share' = DIVIDE ( [Top Type Net R], [Net R] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5 Concentration
+		lineageTag: 73bc5b87-6ef8-49c6-afb2-7efb7c4ff591
+
+	measure 'Net R Without Top Type' = [Net R] - [Top Type Net R]
+		formatString: #,0.00
+		displayFolder: 5 Concentration
+		lineageTag: 1517a457-831f-4523-a38e-41f33cbb5f92
+
+	measure 'Top Type Trades' =
+			
+			VAR TopType = TOPN ( 1, VALUES ( DimTradeType[trade_type_label] ), [Net R], DESC )   -- best type in view
+			RETURN
+			    CALCULATE ( [Trades], TopType )
+		formatString: #,0
+		displayFolder: 5 Concentration
+		lineageTag: 93768131-6f7a-4e73-946e-c2857c5ebde4
+
+	measure 'Top Type % of Trades' = DIVIDE ( [Top Type Trades], [Trades] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5 Concentration
+		lineageTag: 214ae58f-f9fb-4db5-bd94-3207d2b87382
+
+	measure 'Top Type Win Rate' =
+			
+			VAR TopType = TOPN ( 1, VALUES ( DimTradeType[trade_type_label] ), [Net R], DESC )
+			RETURN
+			    CALCULATE ( [Win Rate], TopType )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5 Concentration
+		lineageTag: efe92266-bb2d-4b2e-a752-31ff909c9770
+
+	measure 'Fees Share of Gross' = IF ( [Gross P&L] > 0, [Fees % of Gross] )   -- blank when gross is not positive (a share of a loss means nothing)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Costs and Hold
+		lineageTag: 4f543678-5b4c-4323-bfaa-2ed4142104ec
+
+	measure 'Sample Note' = IF ( [Trades] > 0 && [Trades] < 20, "Small sample" )   -- design rule 6: flag groups under 20 trades
+		displayFolder: 1 Base
+		lineageTag: e4d81b4f-721c-4a08-9144-f0a86bc02af5
+
+	measure 'Worst Rank' =
+			
+			VAR ThisR = CALCULATE ( SUM ( FactTrade[r_proxy] ) )               -- this trade's R
+			VAR InView = CALCULATETABLE ( FactTrade, ALLSELECTED () )          -- every trade the slicers allow, ignoring the table's own rows
+			RETURN
+			    IF ( HASONEVALUE ( FactTrade[trade_key] ),
+			         COUNTROWS ( FILTER ( InView, FactTrade[r_proxy] < ThisR ) ) + 1 )   -- trades worse than this one, plus 1
+		formatString: 0
+		displayFolder: 4 Time and Risk
+		lineageTag: cecb60ef-0cff-4635-9428-896e12b4e9ae
+
+	measure 'Worst 10 R' =
+			
+			VAR rk = [Worst Rank]
+			RETURN IF ( NOT ISBLANK ( rk ) && rk <= 10, [Net R] )   -- blank for every other trade, so the table shows 10 rows
+		formatString: #,0.00
+		displayFolder: 4 Time and Risk
+		lineageTag: 4f42a41d-5423-4ea5-8f99-f03a585787eb
+
+	measure 'Worst 10 Rank' =
+			
+			VAR rk = [Worst Rank]
+			RETURN IF ( NOT ISBLANK ( rk ) && rk <= 10, rk )
+		formatString: 0
+		displayFolder: 4 Time and Risk
+		lineageTag: 97129ceb-b3c5-4dfd-b380-e48681b2f187
+
+	measure 'Worst 10 Hold (h)' =
+			
+			VAR rk = [Worst Rank]
+			RETURN IF ( NOT ISBLANK ( rk ) && rk <= 10, DIVIDE ( AVERAGE ( FactTrade[hold_minutes] ), 60 ) )
+		formatString: #,0.0
+		displayFolder: 4 Time and Risk
+		lineageTag: e1810041-29c6-4fbe-b6a3-8d564a517247
+
+	measure 'Avg Green Day R' = AVERAGEX ( FILTER ( VALUES ( DimDate[calendar_date] ), [Net R] > 0 ), [Net R] )
+		formatString: #,0.00
+		displayFolder: 4 Time and Risk
+		lineageTag: e9c3904f-b728-440c-97dd-bfa0ccbd485b
+
+	measure 'Avg Red Day R' = AVERAGEX ( FILTER ( VALUES ( DimDate[calendar_date] ), [Net R] < 0 ), [Net R] )
+		formatString: #,0.00
+		displayFolder: 4 Time and Risk
+		lineageTag: 150f9699-136f-4819-998d-d5073befcf17
+
+	measure 'Live Trades' = CALCULATE ( [Trades], DimAccount[account_status] = "Live" )   -- About page: always live accounts, whatever the slicers say
+		formatString: #,0
+		displayFolder: 6 About
+		lineageTag: 44db7c00-949c-444d-9edc-0c4802191318
+
+	measure 'Live Accounts' = CALCULATE ( DISTINCTCOUNT ( FactTrade[account_key] ), DimAccount[account_status] = "Live" )
+		formatString: 0
+		displayFolder: 6 About
+		lineageTag: 565ca3d5-276c-46f6-9694-d7b2826beece
+
+	measure 'First Trade Date' = CALCULATE ( MIN ( FactTrade[entry_date] ), DimAccount[account_status] = "Live" )
+		formatString: mmm d, yyyy
+		displayFolder: 6 About
+		lineageTag: c124e5fb-a895-4390-a75b-ac156441da3b
+
+	measure 'Last Trade Date' = CALCULATE ( MAX ( FactTrade[entry_date] ), DimAccount[account_status] = "Live" )
+		formatString: mmm d, yyyy
+		displayFolder: 6 About
+		lineageTag: 05e13a9c-ec76-4217-a309-64b5efb81378
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

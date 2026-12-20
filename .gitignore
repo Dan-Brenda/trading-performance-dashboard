@@ -7,3 +7,7 @@ data/raw/*
 
 # Power BI file holds real dollar data (Decision 5); keep it local until a data-free version is made
 powerbi/*.pbix
+
+# Power BI project: cached data and per-user settings stay local
+powerbi/**/.pbi/cache.abf
+powerbi/**/.pbi/localSettings.json

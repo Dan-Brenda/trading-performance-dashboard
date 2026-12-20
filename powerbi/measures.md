@@ -97,3 +97,57 @@ Top Type Share = DIVIDE ( [Top Type Net R], [Net R] )   -- can exceed 100% when 
 
 Net R Without Top Type = [Net R] - [Top Type Net R]     -- the "what if" card
 ```
+
+## Added while building the report pages (Phase 5)
+
+```dax
+Top Type Trades =
+VAR TopType = TOPN ( 1, VALUES ( DimTradeType[trade_type_label] ), [Net R], DESC )   -- best type in view
+RETURN CALCULATE ( [Trades], TopType )                                               -- the table works as a filter
+Top Type % of Trades = DIVIDE ( [Top Type Trades], [Trades] )
+Top Type Win Rate    = same pattern as Top Type Trades, with [Win Rate]
+
+Fees Share of Gross = IF ( [Gross P&L] > 0, [Fees % of Gross] )   -- blank when gross is not positive (a share of a loss means nothing)
+Sample Note         = IF ( [Trades] > 0 && [Trades] < 20, "Small sample" )   -- design rule 6
+
+Avg Green Day R = AVERAGEX ( FILTER ( VALUES ( DimDate[calendar_date] ), [Net R] > 0 ), [Net R] )
+Avg Red Day R   = AVERAGEX ( FILTER ( VALUES ( DimDate[calendar_date] ), [Net R] < 0 ), [Net R] )
+```
+
+Worst-trades table. Ranks each trade against every trade the slicers allow. `ALLSELECTED ()` with no
+argument drops the table's own row filters (date, account, trade type) but keeps the slicers. A first
+version used `ALLSELECTED ( FactTrade[trade_key] )`, which only dropped the trade column, so every
+trade ranked 1 within its own row.
+
+```dax
+Worst Rank =
+VAR ThisR = CALCULATE ( SUM ( FactTrade[r_proxy] ) )               -- this trade's R
+VAR InView = CALCULATETABLE ( FactTrade, ALLSELECTED () )          -- every trade the slicers allow
+RETURN
+    IF ( HASONEVALUE ( FactTrade[trade_key] ),
+         COUNTROWS ( FILTER ( InView, FactTrade[r_proxy] < ThisR ) ) + 1 )   -- trades worse than this one, plus 1
+
+Worst 10 R        = VAR rk = [Worst Rank] RETURN IF ( NOT ISBLANK ( rk ) && rk <= 10, [Net R] )
+Worst 10 Rank     = VAR rk = [Worst Rank] RETURN IF ( NOT ISBLANK ( rk ) && rk <= 10, rk )
+Worst 10 Hold (h) = VAR rk = [Worst Rank] RETURN IF ( NOT ISBLANK ( rk ) && rk <= 10, DIVIDE ( AVERAGE ( FactTrade[hold_minutes] ), 60 ) )
+-- Blank outside the worst 10, so the table hides every other row
+```
+
+R histogram bins (calculated column on FactTrade): half-R bins, capped at -5 and +5.
+
+```dax
+r_bin = MAX ( -5, MIN ( 5, INT ( FactTrade[r_proxy] * 2 ) / 2 ) )
+```
+
+About page. Fixed to live accounts, whatever the slicers say (the About page has no slicers).
+
+```dax
+Live Trades      = CALCULATE ( [Trades], DimAccount[account_status] = "Live" )
+Live Accounts    = CALCULATE ( DISTINCTCOUNT ( FactTrade[account_key] ), DimAccount[account_status] = "Live" )
+First Trade Date = CALCULATE ( MIN ( FactTrade[entry_date] ), DimAccount[account_status] = "Live" )
+Last Trade Date  = CALCULATE ( MAX ( FactTrade[entry_date] ), DimAccount[account_status] = "Live" )
+```
+
+`DailyCurve` (from `mart.daily_curve`) holds the all-live-accounts drawdown by day for the Risk and Costs
+chart: one combined curve, so the account filter does not change it. Its max drawdown matches the
+Max Drawdown R measure (-92.71 R).

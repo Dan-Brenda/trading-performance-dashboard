@@ -1,0 +1,364 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "957195002ddc9c7e0e8e",
+  "position": {
+    "x": 9.8159509202453989,
+    "y": 788.22085889570553,
+    "z": 1,
+    "height": 291.53374233128835,
+    "width": 1280.9815950920245,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimAccount"
+                    }
+                  },
+                  "Property": "account_status"
+                }
+              },
+              "queryRef": "DimAccount.account_status",
+              "nativeQueryRef": "account_status"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Win"
+                }
+              },
+              "queryRef": "_Measures.Avg Win",
+              "nativeQueryRef": "Avg Win"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Loss"
+                }
+              },
+              "queryRef": "_Measures.Avg Loss",
+              "nativeQueryRef": "Avg Loss"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Payoff Ratio"
+                }
+              },
+              "queryRef": "_Measures.Payoff Ratio",
+              "nativeQueryRef": "Payoff Ratio"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Profit Factor"
+                }
+              },
+              "queryRef": "_Measures.Profit Factor",
+              "nativeQueryRef": "Profit Factor"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Expectancy"
+                }
+              },
+              "queryRef": "_Measures.Expectancy",
+              "nativeQueryRef": "Expectancy"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Expectancy R"
+                }
+              },
+              "queryRef": "_Measures.Expectancy R",
+              "nativeQueryRef": "Expectancy R"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Fees"
+                }
+              },
+              "queryRef": "_Measures.Fees",
+              "nativeQueryRef": "Fees"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Fees % of Gross"
+                }
+              },
+              "queryRef": "_Measures.Fees % of Gross",
+              "nativeQueryRef": "Fees % of Gross"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Fees % of Winning Gross"
+                }
+              },
+              "queryRef": "_Measures.Fees % of Winning Gross",
+              "nativeQueryRef": "Fees % of Winning Gross"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Hold (min)"
+                }
+              },
+              "queryRef": "_Measures.Avg Hold (min)",
+              "nativeQueryRef": "Avg Hold (min)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Median Hold (min)"
+                }
+              },
+              "queryRef": "_Measures.Median Hold (min)",
+              "nativeQueryRef": "Median Hold (min)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a5b4ec10336b04820210",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimAccount"
+              }
+            },
+            "Property": "account_status"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "682e3d200a7a8ea15e32",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Avg Win"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b13fae6e5e990013a0b2",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Avg Loss"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1c159b970ce0d92a50b6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Payoff Ratio"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "8f5b62df1460aa5971eb",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Profit Factor"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "4b478cb2aa7da623e796",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Expectancy"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "78e1641662bcd125490d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Expectancy R"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1ae1688707d1ea4ba0cb",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Fees"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ecc29f5c87bea290a518",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Fees % of Gross"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7d071e7a11949250017a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Fees % of Winning Gross"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "16a66b92061659894674",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Avg Hold (min)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d76183c7cc597c0834e8",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Median Hold (min)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

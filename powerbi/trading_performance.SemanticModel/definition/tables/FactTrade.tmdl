@@ -1,0 +1,277 @@
+table FactTrade
+	lineageTag: 073f4aed-9b2e-4b7b-b5ac-7a7f6f227a7b
+
+	column trade_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9e5389d8-5c76-4655-b740-ac5196ed7541
+		summarizeBy: sum
+		sourceColumn: trade_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ac938d61-0837-4416-ac6d-d4ae9611ca1b
+		summarizeBy: none
+		sourceColumn: account_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column trade_type_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 831142c5-4387-48d9-9ec4-5896fcafcfae
+		summarizeBy: none
+		sourceColumn: trade_type_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column symbol_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b2301e6a-7df9-4c57-9a5d-9c5557b25bc2
+		summarizeBy: none
+		sourceColumn: symbol_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column entry_date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: f5fa2e11-5ad4-45e2-a889-d8e43a914855
+		summarizeBy: none
+		sourceColumn: entry_date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column time_bucket_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b5b8903c-2959-4fed-8880-c892848efe70
+		summarizeBy: none
+		sourceColumn: time_bucket_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column entry_time_et
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 807e209b-8aed-44e2-8431-d428d5ab350e
+		summarizeBy: none
+		sourceColumn: entry_time_et
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column exit_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 52402521-89b3-4719-8d84-add5de2a2920
+		summarizeBy: none
+		sourceColumn: exit_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column exit_time_et
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: c29b45a2-8186-41a3-be71-59257400903a
+		summarizeBy: none
+		sourceColumn: exit_time_et
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column hold_minutes
+		dataType: double
+		lineageTag: 29b96e37-2186-4046-ba34-70f33bd74a5b
+		summarizeBy: sum
+		sourceColumn: hold_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column time_ok
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 84dfc721-61ca-4ffe-853d-bf9cf17b962d
+		summarizeBy: none
+		sourceColumn: time_ok
+
+		annotation SummarizationSetBy = Automatic
+
+	column shares
+		dataType: int64
+		formatString: 0
+		lineageTag: 56b945e1-62ea-4875-9e26-bd45bd5b0ae2
+		summarizeBy: sum
+		sourceColumn: shares
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_entry_price
+		dataType: double
+		lineageTag: 932a593c-e357-45fb-93bb-8e82cdae8713
+		summarizeBy: sum
+		sourceColumn: avg_entry_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_exit_price
+		dataType: double
+		lineageTag: b83205df-2d4d-431d-8568-c5f99a768dc4
+		summarizeBy: sum
+		sourceColumn: avg_exit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column price_bucket
+		dataType: string
+		lineageTag: 0187f649-5b56-46f6-8cf5-bd6097b35776
+		summarizeBy: none
+		sourceColumn: price_bucket
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_pnl
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: a802a19e-a5b9-43cb-9368-ce7552e689ac
+		summarizeBy: sum
+		sourceColumn: gross_pnl
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column fees
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 4befc3c1-4263-40da-ad2f-100141231c81
+		summarizeBy: sum
+		sourceColumn: fees
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column net_pnl
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: ba8594a0-2011-4d06-934e-7a758c67bd24
+		summarizeBy: sum
+		sourceColumn: net_pnl
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column r_proxy
+		dataType: double
+		lineageTag: 8b473910-c9a2-400f-b47c-02f47c76320a
+		summarizeBy: sum
+		sourceColumn: r_proxy
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column outcome
+		dataType: string
+		lineageTag: 174a0fcc-0eec-455b-b0f2-059c8451e8ff
+		summarizeBy: none
+		sourceColumn: outcome
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_valid
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bb2a6124-a231-4111-bf06-d707bc2776fb
+		summarizeBy: none
+		sourceColumn: is_valid
+
+		annotation SummarizationSetBy = Automatic
+
+	column invalid_reason
+		dataType: string
+		lineageTag: 4a0668a6-07c8-4279-a76d-4367843a7140
+		summarizeBy: none
+		sourceColumn: invalid_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column hold_bucket
+		dataType: string
+		lineageTag: 10ecb315-66bb-4b09-b4d5-a0f9b491852e
+		summarizeBy: none
+		sourceColumn: hold_bucket
+		sortByColumn: hold_sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column hold_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6e0f43f3-9b9f-48c3-b7c4-9162c0d83862
+		summarizeBy: sum
+		sourceColumn: hold_sort
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column r_bin = MAX ( -5, MIN ( 5, INT ( FactTrade[r_proxy] * 2 ) / 2 ) )   -- 0.5 R bins for the histogram; ends hold everything past +/-5 R
+		dataType: double
+		formatString: 0.0
+		lineageTag: ddb0a5bc-5a19-45dc-b222-7f9ee81cb745
+		summarizeBy: none
+
+	partition FactTrade = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "trading_dashboard"),
+				    mart_fact_trade = Source{[Schema="mart",Item="fact_trade"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(mart_fact_trade,{{"gross_pnl", Currency.Type}, {"fees", Currency.Type}, {"net_pnl", Currency.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

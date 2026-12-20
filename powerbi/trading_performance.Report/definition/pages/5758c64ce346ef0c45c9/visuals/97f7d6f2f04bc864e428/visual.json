@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "97f7d6f2f04bc864e428",
+  "position": {
+    "x": 10,
+    "y": 975,
+    "z": 10,
+    "height": 80,
+    "width": 1900,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "This dashboard reviews my own past trading results for analysis practice. It is not investment advice and does not recommend any security, strategy or trade. Past results do not predict future results.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "fontStyle": "italic"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Disclaimer'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
