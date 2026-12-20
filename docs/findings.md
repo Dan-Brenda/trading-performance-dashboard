@@ -51,5 +51,24 @@ of the same edge. Many of the same trades appear in all three.
 - Best day +19.97 R, worst day -17.66 R; average green day +2.88 R vs average red day -3.03 R.
 - The 10 best days produced 70% of net R.
 
+## 8. Robustness (added after an independent review)
+Queries: `sql/04_analysis/10_robustness.sql`. Results reported as they came out.
+- **Flagged trades:** the 170 trades the prop firm flagged added +65.68 R. Without them, net R is +116.38 R.
+- **R scale:** R uses each account's average loss over its full history, which is a hindsight scale. Rescaled with
+  each account's median loss, net R is +338.81 and the top type is 135% of it; rescaled with only the losses
+  before each trade (40 early trades drop out), net R is +365.30 and the top type is 107% of it. In both, every
+  other trade type combined stays negative. The values differ in size because the scales differ; the signs and
+  shares are the comparison.
+- **Over time:** the top type was positive in all four periods (+1.96, +164.95, +79.51 and +9.26 R), with most of
+  its result in February 2024 to January 2025. Since November 2025 it had only 13 trades, while all other trades
+  lost 66.02 R, so the losses in this period came from the other types. From February 2024 to January 2025 the other
+  trades were positive too (+59.17 R).
+- **Chance:** t-statistic of average R per trade (mean divided by its standard error): 1.99 for all 2,416 trades,
+  which is borderline; 5.97 for the top type, well above the roughly 3.0 needed even after allowing for it being
+  picked from 18 types; -0.94 for all other trades, which is not distinguishable from zero. Trade results are
+  heavy-tailed and not fully independent, so these are a rough guide.
+- **Profit factor in R** (winning R / |losing R|): 1.14 overall, 4.10 for the top type. Dashboard profit factor
+  uses R from 2026-12-20; the dollar figure (1.25) stays in the private checks.
+
 *This is a review of my own past trading for analysis practice. It is not investment advice and does not
 recommend any security, strategy or trade. Past results do not predict future results.*

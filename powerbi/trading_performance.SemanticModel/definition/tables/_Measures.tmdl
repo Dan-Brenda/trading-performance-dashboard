@@ -54,7 +54,7 @@ table _Measures
 		displayFolder: 2 Outcomes
 		lineageTag: 6db96696-c2a4-4083-af3e-8ac5d1fd3caf
 
-	measure 'Win Rate' = DIVIDE ( [Wins], [Wins] + [Losses] )
+	measure 'Win Rate' = DIVIDE ( [Wins] + 0, [Wins] + [Losses] )   -- + 0 so a group with losses but no wins shows 0%, not blank
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: 2 Outcomes
 		lineageTag: c65b80bd-6ca9-4866-a484-a7852c2a4b8b
@@ -78,7 +78,7 @@ table _Measures
 		displayFolder: 2 Outcomes
 		lineageTag: be7025d2-4d5d-4df3-be25-e82ffe23ab7f
 
-	measure 'Profit Factor' = DIVIDE ( CALCULATE ( [Net P&L], FactTrade[outcome] = "Win" ), ABS ( CALCULATE ( [Net P&L], FactTrade[outcome] = "Loss" ) ) )
+	measure 'Profit Factor' = DIVIDE ( CALCULATE ( [Net R], FactTrade[outcome] = "Win" ), ABS ( CALCULATE ( [Net R], FactTrade[outcome] = "Loss" ) ) )   -- in R (Decision 14): winning R / |losing R|
 		formatString: #,0.00
 		displayFolder: 2 Outcomes
 		lineageTag: f062154f-72df-49e6-8de9-d3270142b8ca
@@ -282,6 +282,11 @@ table _Measures
 		formatString: #,0.00
 		displayFolder: 4 Time and Risk
 		lineageTag: 150f9699-136f-4819-998d-d5073befcf17
+
+	measure 'Profit Factor ($)' = DIVIDE ( CALCULATE ( [Net P&L], FactTrade[outcome] = "Win" ), ABS ( CALCULATE ( [Net P&L], FactTrade[outcome] = "Loss" ) ) )   -- dollar version, Checks page only
+		formatString: #,0.00
+		displayFolder: 2 Outcomes
+		lineageTag: 225ae3ff-828d-4f10-a628-37d6100c1c79
 
 	measure 'Live Trades' = CALCULATE ( [Trades], DimAccount[account_status] = "Live" )   -- About page: always live accounts, whatever the slicers say
 		formatString: #,0

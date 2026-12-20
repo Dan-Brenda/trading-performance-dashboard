@@ -70,7 +70,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "• 6 trades from account resets in late 2023 are kept as normal trades; 5 of them show a system-generated entry time.",
+                    "value": "• The 6 account-reset positions' trade rows are kept as normal trades; 5 show a system-generated entry time (late 2023).",
                     "textStyle": {
                       "fontSize": "11pt"
                     }

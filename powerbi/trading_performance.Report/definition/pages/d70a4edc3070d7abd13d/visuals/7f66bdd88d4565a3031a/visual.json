@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "_Measures.Profit Factor",
-              "nativeQueryRef": "Profit Factor"
+              "nativeQueryRef": "Profit Factor",
+              "displayName": "Profit Factor (in R)"
             }
           ]
         }

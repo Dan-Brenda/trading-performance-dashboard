@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Shares above 100% mean the other trade types lost money combined. Live accounts. R = net P&L divided by the account's average losing trade.",
+                    "value": "Shares above 100% mean the other trade types lost money combined. Titles describe the default view (live accounts, all dates). R = net P&L ÷ |account's average losing trade|. Not investment advice.",
                     "textStyle": {
                       "fontSize": "10pt"
                     }

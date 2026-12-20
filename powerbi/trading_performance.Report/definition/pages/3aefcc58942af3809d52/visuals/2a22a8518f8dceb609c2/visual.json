@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "56% of trading days were green, and the 10 best days produced 70% of net R. Live accounts. R = net P&L divided by the account's average losing trade.",
+                    "value": "56% of account-days were green. Titles describe the default view (live accounts, all dates). R = net P&L ÷ |account's average losing trade|. Not investment advice.",
                     "textStyle": {
                       "fontSize": "10pt"
                     }

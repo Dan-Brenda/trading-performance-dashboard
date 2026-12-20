@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Live accounts, July 2023 to November 2026. R = net P&L divided by the account's average losing trade.",
+                    "value": "Live accounts, July 2023 to November 2026. Titles describe the default view (live accounts, all dates). R = net P&L ÷ |account's average losing trade|. Personal performance review, not investment advice.",
                     "textStyle": {
                       "fontSize": "10pt"
                     }

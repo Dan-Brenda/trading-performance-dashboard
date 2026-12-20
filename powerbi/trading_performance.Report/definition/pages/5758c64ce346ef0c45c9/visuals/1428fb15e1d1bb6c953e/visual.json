@@ -60,7 +60,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "• Profit factor: total won / total lost, after fees. Above 1.0 means profitable.",
+                    "value": "• Profit factor: winning R / |losing R| (scratches excluded). Above 1.0 means profitable.",
                     "textStyle": {
                       "fontSize": "11pt"
                     }
@@ -100,7 +100,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "• Fees % of gross profit: fees divided by profit before fees. Blank where profit before fees was a loss.",
+                    "value": "• Fees % of gross profit: fees divided by profit before fees, in dollars, so larger accounts weigh more. Blank where profit before fees was a loss.",
                     "textStyle": {
                       "fontSize": "11pt"
                     }
@@ -121,6 +121,67 @@
                 "textRuns": [
                   {
                     "value": "• Validated: trades the firm counts as valid. The 170 trades it flagged are kept in every other figure.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Robustness checks (sql/04_analysis/10_robustness.sql)",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Without the 170 trades the firm flagged: +116.38 R (the flagged trades added +65.68 R).",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• R rescaled two other ways, with each account's median loss or with only the losses before each trade: net R stays positive and the top trade type stays above 100% of it (135% and 107%).",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• The top trade type was positive in all four periods. Since November 2025 it had only 13 trades, while the other types lost 66.02 R.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• t-statistic of average R per trade: 1.99 for all trades (borderline), 5.97 for the top type, -0.94 for all other trades. A rough guide: results are heavy-tailed.",
                     "textStyle": {
                       "fontSize": "11pt"
                     }

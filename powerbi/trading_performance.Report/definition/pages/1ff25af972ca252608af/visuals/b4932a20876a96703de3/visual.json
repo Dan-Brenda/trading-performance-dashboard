@@ -100,7 +100,8 @@
                 }
               },
               "queryRef": "_Measures.Profit Factor",
-              "nativeQueryRef": "Profit Factor"
+              "nativeQueryRef": "Profit Factor",
+              "displayName": "Profit factor (R)"
             },
             {
               "field": {
@@ -115,7 +116,7 @@
               },
               "queryRef": "_Measures.Fees Share of Gross",
               "nativeQueryRef": "Fees Share of Gross",
-              "displayName": "Fees % of gross"
+              "displayName": "Fees % of gross ($)"
             },
             {
               "field": {
@@ -167,7 +168,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Trade types ranked by net R (win rate excl. scratches; fees % blank where gross was a loss)'"
+                  "Value": "'Trade types ranked by net R (win rate excl. scratches; profit factor in R; fees % is dollar-weighted, blank where gross was a loss)'"
                 }
               }
             }

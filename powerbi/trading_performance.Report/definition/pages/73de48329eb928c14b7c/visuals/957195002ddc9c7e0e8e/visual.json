@@ -79,11 +79,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Profit Factor"
+                  "Property": "Profit Factor ($)"
                 }
               },
-              "queryRef": "_Measures.Profit Factor",
-              "nativeQueryRef": "Profit Factor"
+              "queryRef": "_Measures.Profit Factor ($)",
+              "nativeQueryRef": "Profit Factor ($)"
             },
             {
               "field": {
@@ -256,7 +256,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Profit Factor"
+            "Property": "Profit Factor ($)"
           }
         },
         "type": "Advanced"

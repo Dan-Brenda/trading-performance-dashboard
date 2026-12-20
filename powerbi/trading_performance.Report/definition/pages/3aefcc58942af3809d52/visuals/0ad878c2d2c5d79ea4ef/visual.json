@@ -35,15 +35,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactTrade"
+                      "Entity": "DimDate"
                     }
                   },
-                  "Property": "entry_date"
+                  "Property": "year_month"
                 }
               },
-              "queryRef": "FactTrade.entry_date",
-              "nativeQueryRef": "entry_date",
-              "displayName": "Entry date"
+              "queryRef": "DimDate.year_month",
+              "nativeQueryRef": "year_month",
+              "displayName": "Entry month"
             },
             {
               "field": {
@@ -228,10 +228,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "FactTrade"
+                "Entity": "DimDate"
               }
             },
-            "Property": "entry_date"
+            "Property": "year_month"
           }
         },
         "type": "Categorical"

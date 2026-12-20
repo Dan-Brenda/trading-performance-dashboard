@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Every hold under 2 hours lost money. Groups with under 20 trades are small samples. Live accounts. R = net P&L divided by the account's average losing trade.",
+                    "value": "Groups with under 20 trades are small samples. Titles describe the default view (live accounts, all dates). R = net P&L ÷ |account's average losing trade|. Not investment advice.",
                     "textStyle": {
                       "fontSize": "10pt"
                     }

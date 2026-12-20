@@ -101,7 +101,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "• 6 zero-exit records (account resets) excluded.",
+                    "value": "• 6 zero-exit records excluded: each is the closing half of an account-reset position whose trade row is kept (see Caveats).",
                     "textStyle": {
                       "fontSize": "11pt"
                     }

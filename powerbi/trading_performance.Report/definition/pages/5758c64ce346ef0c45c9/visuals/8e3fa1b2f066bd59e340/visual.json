@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "2,416 live trades, reconciled to the firm's records for all 21 live accounts",
+                    "value": "2,416 live trades; validated P&L matches the firm's records to the cent for all 21 live accounts",
                     "textStyle": {
                       "fontSize": "20pt",
                       "fontWeight": "bold"

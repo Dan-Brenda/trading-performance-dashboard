@@ -109,7 +109,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Drawdown below the running peak, all live accounts (the account filter does not change this chart)'"
+                  "Value": "'Combined drawdown in R, all live accounts (not account equity; the Account and Trade type filters do not change this chart)'"
                 }
               }
             }

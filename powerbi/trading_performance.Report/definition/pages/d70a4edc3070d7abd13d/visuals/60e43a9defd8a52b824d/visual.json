@@ -85,7 +85,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cumulative net R by day'"
+                  "Value": "'Cumulative net R by day (flat stretches are periods with no trades)'"
                 }
               }
             }

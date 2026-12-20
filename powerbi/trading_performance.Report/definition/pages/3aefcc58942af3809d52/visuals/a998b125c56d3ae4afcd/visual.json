@@ -86,7 +86,7 @@
               },
               "queryRef": "_Measures.Fees Share of Gross",
               "nativeQueryRef": "Fees Share of Gross",
-              "displayName": "Fees % of gross"
+              "displayName": "Fees % of gross ($)"
             }
           ]
         }
@@ -123,7 +123,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Stocks priced $20 and over lost money even before fees (fees % is blank where gross was a loss)'"
+                  "Value": "'Stocks priced $20 and over lost money even before fees (fees % is dollar-weighted, blank where gross was a loss)'"
                 }
               }
             }

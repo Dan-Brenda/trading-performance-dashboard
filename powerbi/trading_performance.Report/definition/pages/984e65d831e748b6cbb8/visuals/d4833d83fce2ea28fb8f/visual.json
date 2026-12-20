@@ -138,7 +138,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Time slots ranked: after-hours first, the first 30 minutes last'"
+                  "Value": "'Time slots by total net R: after-hours first; 09:30 to 10:00 last because of its volume (465 trades)'"
                 }
               }
             }
@@ -173,5 +173,93 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "eefabe01a0a51550b82e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimTimeBucket"
+              }
+            },
+            "Property": "bucket_label"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "40e63e2b19a300e04830",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Trades"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "c43dd4afc857607243ca",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Win Rate"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "007a8e8a2d6ed7a0229b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Net R"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "74d69d45d0e9d13ab01a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Expectancy R"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "becc6e4a93390ce7dc00",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Sample Note"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

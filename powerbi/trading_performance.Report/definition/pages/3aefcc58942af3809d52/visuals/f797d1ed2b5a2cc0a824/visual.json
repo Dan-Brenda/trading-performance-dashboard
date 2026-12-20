@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Fees Share of Gross",
               "nativeQueryRef": "Fees Share of Gross",
-              "displayName": "Fees as % of gross profit"
+              "displayName": "Fees % of gross profit ($)"
             }
           ]
         }

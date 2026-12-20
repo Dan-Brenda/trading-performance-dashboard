@@ -166,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Net R by month: 20 of 36 trading months were positive'"
+                  "Value": "'Net R by month: 20 of 36 months with trades were positive (no trades in Feb 2026 or Apr to Jul 2026)'"
                 }
               }
             }
